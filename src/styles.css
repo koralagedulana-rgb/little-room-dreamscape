@@ -198,9 +198,16 @@
   --room-ambient: radial-gradient(ellipse at 50% 20%, transparent 30%, oklch(0.15 0.05 270 / 0.35)); --room-glow-o: 0.85;
 }
 .room-floor {
-  background: repeating-linear-gradient(90deg, var(--room-floor) 0 11%, var(--room-floor-line) 11% 11.3%),
-    linear-gradient(var(--room-floor), var(--room-floor-line));
-  background-blend-mode: normal;
+  --floor-plank-1: var(--room-floor);
+  --floor-plank-2: color-mix(in oklch, var(--room-floor) 86%, var(--room-floor-line));
+  --floor-plank-3: color-mix(in oklch, var(--room-floor) 90%, var(--room-bulb));
+  --floor-plank-4: color-mix(in oklch, var(--room-floor) 76%, var(--room-floor-line));
+  --floor-groove: color-mix(in oklch, var(--room-floor-line) 74%, black);
+  --floor-bevel: color-mix(in oklch, var(--room-floor) 68%, var(--room-bulb));
+  --floor-grain-dark: color-mix(in oklch, var(--room-floor-line) 68%, black);
+  --floor-grain-light: color-mix(in oklch, var(--room-floor) 64%, var(--room-bulb));
+  --floor-sheen: color-mix(in oklch, var(--room-bulb) 55%, var(--room-floor));
+  background: var(--room-floor);
 }
 .room-ambient { background: var(--room-ambient); }
 .room-glow { background: radial-gradient(circle, var(--room-bulb), transparent 60%); opacity: var(--room-glow-o); mix-blend-mode: screen; }
@@ -286,11 +293,22 @@
 [data-theme="academia"] {
   --room-frame: oklch(0.16 0.015 140); --room-mat: oklch(0.22 0.02 140);
   --room-wall: oklch(0.24 0.025 145); --room-trim: oklch(0.2 0.03 40);
-  --room-floor: oklch(0.24 0.035 40); --room-floor-line: oklch(0.17 0.03 35);
+  --room-floor: oklch(0.295 0.078 29); --room-floor-line: oklch(0.15 0.044 25);
   --room-sky: oklch(0.38 0.03 240); --room-sun: oklch(0.75 0.03 230); --room-hill: oklch(0.22 0.025 250);
   --room-bulb: oklch(0.85 0.13 75); --room-rug: oklch(0.3 0.08 20); --room-rug-line: oklch(0.32 0.06 260);
   --room-screen: oklch(0.2 0.02 140); --room-ink: oklch(0.86 0.05 85);
   --room-ambient: radial-gradient(ellipse at 50% 35%, oklch(0.8 0.12 70 / 0.08) 10%, oklch(0.1 0.02 140 / 0.45) 85%); --room-glow-o: 0.75;
+}
+[data-theme="academia"] .room-floor {
+  --floor-plank-1: oklch(0.305 0.08 29);
+  --floor-plank-2: oklch(0.265 0.072 25);
+  --floor-plank-3: oklch(0.335 0.082 33);
+  --floor-plank-4: oklch(0.24 0.06 27);
+  --floor-groove: oklch(0.115 0.034 24);
+  --floor-bevel: oklch(0.5 0.088 38);
+  --floor-grain-dark: oklch(0.16 0.046 23);
+  --floor-grain-light: oklch(0.44 0.088 34);
+  --floor-sheen: oklch(0.6 0.1 46);
 }
 
 /* Live monitor video: fills the bezel, never steals clicks or drags. */

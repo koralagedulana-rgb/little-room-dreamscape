@@ -24,6 +24,7 @@ import { loadLauncher, openExternal } from "@/components/room/Launcher";
 import { PlayerProvider, usePlayer, isList } from "@/components/room/player";
 import { SoundIndicator } from "@/components/room/SoundIndicator";
 import { MonitorGlow } from "@/components/room/MonitorGlow";
+import { RoomFloor } from "@/components/room/RoomFloor";
 import { useOrganizer, uid, type OrganizerData } from "@/lib/organizer";
 import { fileToResizedDataUrl } from "@/lib/image";
 import { LIGHT_COLORS, isFairyLight } from "@/lib/fairy-lights";
@@ -244,7 +245,9 @@ function Builder() {
             {Array.from({ length: 8 }, (_, i) => <div key={i} className="wall-panel flex-1" />)}
           </div>
           <div className="absolute inset-x-0 top-[77%] h-[2%] bg-[var(--room-trim)] wall-baseboard" />
-          <div className="room-floor absolute inset-x-0 bottom-0 h-[22%]" />
+          <div className="room-floor absolute inset-x-0 bottom-0 h-[22%] overflow-hidden">
+            <RoomFloor />
+          </div>
           {[...items]
             .sort((a, b) => a.z - b.z)
             .map((it) => {

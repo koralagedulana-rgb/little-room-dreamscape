@@ -111,51 +111,126 @@ export function ItemArt({ type, photo, lightColor }: { type: ItemType; photo?: s
       );
     case "clock": {
       const d = new Date();
-      const h = ((d.getHours() % 12) + d.getMinutes() / 60) * 30;
-      const m = d.getMinutes() * 6;
+      const h = Math.round(((d.getHours() % 12) + d.getMinutes() / 60) * 30);
+      const m = Math.round(d.getMinutes() * 6);
+      const numerals: [string, number, number][] = [
+        ["XII", 50, 24.8],
+        ["I", 62.6, 28.2],
+        ["II", 71.8, 37.4],
+        ["III", 75.2, 50],
+        ["IV", 71.8, 62.6],
+        ["V", 62.6, 71.8],
+        ["VI", 50, 75.2],
+        ["VII", 37.4, 71.8],
+        ["VIII", 29, 62.6],
+        ["IX", 24.8, 50],
+        ["X", 28.2, 37.4],
+        ["XI", 37.4, 28.2],
+      ];
       return (
-        <svg viewBox="0 0 100 100" className="h-full w-full">
-          <circle cx="50" cy="50" r="46" fill="#5a2a20" />
-          <circle cx="50" cy="50" r="39" fill="#d8c7a0" />
+        <svg viewBox="0 0 100 100" className="h-full w-full overflow-visible">
+          {/* wall drop shadow */}
+          <polygon
+            points="31,5 73,5 99,31 99,73 73,99 31,99 5,73 5,31"
+            fill="#000"
+            opacity="0.32"
+          />
+          {/* octagonal dark walnut case */}
+          <polygon
+            points="30,2 70,2 98,30 98,70 70,98 30,98 2,70 2,30"
+            fill="#2b170e"
+            stroke="#160a05"
+            strokeWidth="1.2"
+          />
+          {/* bevelled inner walnut moulding */}
+          <polygon
+            points="32,6 68,6 94,32 94,68 68,94 32,94 6,68 6,32"
+            fill="#432616"
+            stroke="#6e4a2c"
+            strokeWidth="0.7"
+            strokeOpacity="0.65"
+          />
+          {/* corner brass inlay dots */}
+          {[
+            [20, 20],
+            [80, 20],
+            [80, 80],
+            [20, 80],
+          ].map(([cx, cy], i) => (
+            <circle key={i} cx={cx} cy={cy} r="1.4" fill="#b08a4a" opacity="0.85" />
+          ))}
+          {/* recessed dark bezel seat */}
+          <circle cx="50" cy="50" r="41.5" fill="#1e0f08" />
+          {/* stepped antique brass bezel ring */}
+          <circle cx="50" cy="50" r="39.5" fill="#9c7838" stroke="#5e4318" strokeWidth="1" />
+          <circle cx="50" cy="50" r="37.8" fill="none" stroke="#dfc17a" strokeWidth="0.9" opacity="0.75" />
+          {/* aged ivory parchment dial */}
+          <circle cx="50" cy="50" r="36.2" fill="#dfd0b0" />
+          <circle cx="50" cy="50" r="35.2" fill="none" stroke="#b9a277" strokeWidth="1.8" opacity="0.55" />
+          {/* outer minute rail track */}
+          <circle cx="50" cy="50" r="33.5" fill="none" stroke="#4a3520" strokeWidth="0.6" />
+          <circle cx="50" cy="50" r="31.5" fill="none" stroke="#4a3520" strokeWidth="0.4" opacity="0.7" />
           {Array.from({ length: 12 }).map((_, i) => (
             <rect
               key={i}
-              x="49"
-              y="15"
-              width="2"
-              height="6"
-              fill="#5a2a20"
+              x="49.4"
+              y="16.5"
+              width="1.2"
+              height="2.4"
+              fill="#3a2414"
               transform={`rotate(${i * 30} 50 50)`}
             />
           ))}
-          <rect
-            x="48.5"
-            y="28"
-            width="3"
-            height="23"
-            rx="1.5"
-            fill="#1e140c"
+          {/* subtle inner ornamental ring */}
+          <circle cx="50" cy="50" r="15.5" fill="none" stroke="#9e8458" strokeWidth="0.5" opacity="0.7" />
+          {/* classic Roman numerals */}
+          {numerals.map(([label, x, y]) => (
+            <text
+              key={label}
+              x={x}
+              y={y}
+              fontSize="5.6"
+              fontWeight="700"
+              fontFamily="Georgia, serif"
+              textAnchor="middle"
+              dominantBaseline="central"
+              fill="#26170d"
+            >
+              {label}
+            </text>
+          ))}
+          {/* ornate filigree spade hour hand */}
+          <path
+            d="M49 55 L49.1 35 C46.6 33.4 47.4 29.8 50 26.5 C52.6 29.8 53.4 33.4 50.9 35 L51 55 Z"
+            fill="#1b110a"
             transform={`rotate(${h} 50 50)`}
           />
-          <rect
-            x="49.2"
-            y="19"
-            width="1.6"
-            height="32"
-            rx="1"
-            fill="#1e140c"
+          {/* ornate slender minute hand */}
+          <path
+            d="M49.3 56 L49.4 27 C47.8 25.5 48.4 22 50 18.5 C51.6 22 52.2 25.5 50.6 27 L50.7 56 Z"
+            fill="#1b110a"
             transform={`rotate(${m} 50 50)`}
           />
-          <rect
-            x="49.6"
-            y="17"
-            width="0.8"
-            height="36"
-            fill="#6e1f24"
+          {/* animated brass-oxblood second hand */}
+          <g
             className="room-second"
             style={{ transformOrigin: "50px 50px" }}
+          >
+            <rect x="49.6" y="17.5" width="0.8" height="39" fill="#7c2020" />
+            <circle cx="50" cy="56.5" r="1.5" fill="#7c2020" />
+          </g>
+          {/* antique brass center cap */}
+          <circle cx="50" cy="50" r="3.1" fill="#b08a4a" stroke="#5e4318" strokeWidth="0.6" />
+          <circle cx="50" cy="50" r="1.2" fill="#e5c886" />
+          {/* subtle convex glass sheen */}
+          <path
+            d="M24 35 A30 30 0 0 1 65 21"
+            fill="none"
+            stroke="#fff7e2"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            opacity="0.22"
           />
-          <circle cx="50" cy="50" r="3" fill="#6e1f24" />
         </svg>
       );
     }
@@ -448,18 +523,77 @@ export function ItemArt({ type, photo, lightColor }: { type: ItemType; photo?: s
       );
     case "inbox":
       return (
-        <svg viewBox="0 0 100 38" className="h-full w-full">
-          <path d="M8 0 H92 L100 10 V38 H0 V10Z" fill="#3e4a32" />
-          <path d="M8 0 H92 L96 6 H4Z" fill="#55623f" />
-          <rect x="30" y="18" width="40" height="11" fill="#d9c9a3" />
+        <svg viewBox="0 0 100 38" className="h-full w-full overflow-visible">
+          {/* soft contact shadow */}
+          <ellipse cx="50" cy="38.2" rx="50" ry="2.4" fill="#000" opacity="0.38" />
+          {/* dark walnut back wall & 2.5D recessed interior */}
+          <path d="M9 4 H91 L98 14 V36 H2 V14 Z" fill="#2b170e" />
+          <path d="M11 6 H89 L94 14 H6 Z" fill="#180c06" />
+          {/* stacked vintage correspondence peeking above the rim */}
+          <g transform="rotate(-2.5 28 10)">
+            <rect x="14" y="0" width="38" height="16" rx="0.8" fill="#d6c39c" stroke="#9e875e" strokeWidth="0.5" />
+            <line x1="18" y1="4.5" x2="46" y2="4.5" stroke="#6e573a" strokeWidth="0.7" opacity="0.6" />
+            <line x1="18" y1="7.5" x2="41" y2="7.5" stroke="#6e573a" strokeWidth="0.7" opacity="0.5" />
+          </g>
+          {/* dark green folio corner */}
+          <g transform="rotate(2 74 10)">
+            <rect x="54" y="1.5" width="32" height="14" rx="0.8" fill="#23402f" stroke="#14271c" strokeWidth="0.5" />
+            <line x1="56" y1="3.5" x2="84" y2="3.5" stroke="#b08a4a" strokeWidth="0.5" opacity="0.65" />
+          </g>
+          {/* front cream parchment envelope with crimson wax seal */}
+          <g transform="rotate(1.2 48 11)">
+            <rect x="27" y="2.5" width="43" height="15" rx="0.8" fill="#e5d7b7" stroke="#ab956c" strokeWidth="0.5" />
+            <path d="M27.5 3 L48.5 11.5 L69.5 3" fill="none" stroke="#b69f76" strokeWidth="0.7" />
+            <circle cx="48.5" cy="11.2" r="2.7" fill="#861d22" />
+            <circle cx="48" cy="10.7" r="1.2" fill="#b4393e" opacity="0.75" />
+          </g>
+          {/* 2.5D angled walnut side cheeks */}
+          <path d="M2 14 L9 4 L11 6 L6 14 Z" fill="#4e301d" />
+          <path d="M98 14 L91 4 L89 6 L94 14 Z" fill="#3a2214" />
+          {/* carved front mahogany panel with gentle finger scoop */}
+          <path
+            d="M2 14 H36 Q50 18.5 64 14 H98 V35 H2 Z"
+            fill="#3a2214"
+            stroke="#1e0e08"
+            strokeWidth="0.8"
+          />
+          <path
+            d="M2 14 H36 Q50 18.5 64 14 H98"
+            fill="none"
+            stroke="#6e4a2c"
+            strokeWidth="0.9"
+            opacity="0.7"
+          />
+          {/* recessed front decorative bevel */}
+          <path
+            d="M6 17.5 H35 Q50 21.5 65 17.5 H94 V32.5 H6 Z"
+            fill="none"
+            stroke="#5a3820"
+            strokeWidth="0.6"
+            opacity="0.7"
+          />
+          {/* stepped plinth base */}
+          <rect x="0.5" y="34.5" width="99" height="3.2" rx="0.8" fill="#23120a" />
+          <rect x="0.5" y="34.5" width="99" height="0.7" fill="#5e3a22" opacity="0.6" />
+          {/* antique brass corner brackets */}
+          <path d="M2.5 14.5 H9 V16.8 H4.8 V21 H2.5 Z" fill="#b08a4a" />
+          <path d="M97.5 14.5 H91 V16.8 H95.2 V21 H97.5 Z" fill="#b08a4a" />
+          <path d="M2.5 34.2 H9 V32 H4.8 V28 H2.5 Z" fill="#9a7538" />
+          <path d="M97.5 34.2 H91 V32 H95.2 V28 H97.5 Z" fill="#9a7538" />
+          {/* antique brass index card holder */}
+          <rect x="28" y="20.5" width="44" height="11.5" rx="1.2" fill="#b08a4a" stroke="#5e4318" strokeWidth="0.7" />
+          <rect x="31" y="22.3" width="38" height="7.9" rx="0.5" fill="#dfd0b0" />
+          <circle cx="29.5" cy="26.2" r="0.8" fill="#e5c886" />
+          <circle cx="70.5" cy="26.2" r="0.8" fill="#e5c886" />
           <text
             x="50"
-            y="27"
-            fontSize="8"
+            y="28.3"
+            fontSize="6.6"
             textAnchor="middle"
-            fontWeight="800"
-            letterSpacing="2"
-            fill="#3e4a32"
+            fontWeight="700"
+            fontFamily="Georgia, serif"
+            letterSpacing="1.6"
+            fill="#2b180e"
           >
             INBOX
           </text>
@@ -467,11 +601,49 @@ export function ItemArt({ type, photo, lightColor }: { type: ItemType; photo?: s
       );
     case "books":
       return (
-        <svg viewBox="0 0 60 42" className="h-full w-full">
-          <rect x="4" y="30" width="52" height="12" rx="1" fill="#2a3a34" />
-          <rect x="8" y="18" width="46" height="12" rx="1" fill="#9a7a3a" />
-          <rect x="2" y="6" width="48" height="12" rx="1" fill="#7a2e24" />
-          <rect x="2" y="10" width="48" height="2" fill="#d9c9a3" opacity=".5" />
+        <svg viewBox="0 0 60 42" className="h-full w-full overflow-visible">
+          {/* contact shadow */}
+          <ellipse cx="30" cy="42.2" rx="30" ry="2.2" fill="#000" opacity="0.38" />
+          {/* bottom tome: forest green leather spine with gold ribs */}
+          <rect x="2" y="29" width="56" height="12.5" rx="1.2" fill="#1f3a2c" stroke="#112219" strokeWidth="0.7" />
+          <rect x="2.5" y="29.5" width="55" height="1.8" fill="#325a45" opacity="0.65" />
+          <rect x="2.5" y="39.5" width="55" height="1.5" fill="#101f17" opacity="0.75" />
+          {[10, 17, 43, 50].map((x) => (
+            <g key={x}>
+              <rect x={x} y="29.3" width="1.6" height="11.9" fill="#12241b" />
+              <rect x={x + 0.35} y="29.3" width="0.9" height="11.9" fill="#c9a05a" opacity="0.85" />
+            </g>
+          ))}
+          <rect x="21" y="31.5" width="18" height="7.5" rx="0.6" fill="#172c21" stroke="#b08a4a" strokeWidth="0.6" />
+          <line x1="24" y1="34.2" x2="36" y2="34.2" stroke="#d4b26a" strokeWidth="0.7" opacity="0.85" />
+          <line x1="26" y1="36.6" x2="34" y2="36.6" stroke="#d4b26a" strokeWidth="0.5" opacity="0.65" />
+          {/* middle tome: gilt-edged aged pages framed by dark walnut leather boards */}
+          <rect x="7" y="17.5" width="49" height="11.5" rx="1" fill="#4f2d18" stroke="#281509" strokeWidth="0.6" />
+          <rect x="9.5" y="19.3" width="44.5" height="7.9" rx="0.5" fill="#dfd0b0" />
+          <line x1="10" y1="21.3" x2="53.5" y2="21.3" stroke="#b69f74" strokeWidth="0.5" />
+          <line x1="10" y1="23.3" x2="53.5" y2="23.3" stroke="#b69f74" strokeWidth="0.5" />
+          <line x1="10" y1="25.3" x2="53.5" y2="25.3" stroke="#b69f74" strokeWidth="0.5" />
+          {/* brass corner clasp on middle tome */}
+          <rect x="7" y="17.5" width="3.2" height="2" fill="#b08a4a" />
+          <rect x="7" y="27" width="3.2" height="2" fill="#b08a4a" />
+          {/* top tome: 2.5D top plane + oxblood leather spine */}
+          <path d="M6 3 H48 L52 6 H2 Z" fill="#732620" stroke="#3b110d" strokeWidth="0.5" />
+          <path d="M9 3.8 H45 L47.5 5.2 H6.5 Z" fill="none" stroke="#c9a05a" strokeWidth="0.4" opacity="0.7" />
+          <rect x="2" y="6" width="50" height="11.5" rx="1.2" fill="#5c1d18" stroke="#2d0c09" strokeWidth="0.7" />
+          <rect x="2.5" y="6.5" width="49" height="1.5" fill="#823129" opacity="0.6" />
+          <rect x="2.5" y="15.8" width="49" height="1.3" fill="#2d0c09" opacity="0.7" />
+          {[9, 15, 39, 45].map((x) => (
+            <g key={x}>
+              <rect x={x} y="6.3" width="1.5" height="10.9" fill="#38100d" />
+              <rect x={x + 0.3} y="6.3" width="0.8" height="10.9" fill="#c9a05a" opacity="0.9" />
+            </g>
+          ))}
+          {/* gilded diamond emblem on top spine */}
+          <polygon points="27,8.8 31,11.7 27,14.6 23,11.7" fill="none" stroke="#d4b26a" strokeWidth="0.7" />
+          <circle cx="27" cy="11.7" r="0.9" fill="#d4b26a" />
+          {/* crimson silk bookmark ribbon trailing down */}
+          <path d="M40.5 17.4 L43.2 17.4 L44.4 33 L42.1 30.8 L39.8 33 Z" fill="#8a1d24" stroke="#4a0e12" strokeWidth="0.4" />
+          <line x1="41.8" y1="17.6" x2="42.4" y2="30.4" stroke="#bd3b43" strokeWidth="0.5" opacity="0.6" />
         </svg>
       );
     case "plant":
@@ -484,39 +656,73 @@ export function ItemArt({ type, photo, lightColor }: { type: ItemType; photo?: s
       return <PlantArt type="hangingplant" />;
     case "bookrow":
       return (
-        <svg viewBox="0 0 100 90" className="h-full w-full">
-          <rect x="0" y="84" width="100" height="6" rx="2" fill="#4a2418" />
-          {[
-            [4, "#7a2e24", 62, 9],
-            [14, "#9a7a3a", 70, 8],
-            [23, "#2f5a3e", 58, 10],
-            [34, "#b8a07a", 66, 8],
-            [43, "#2a3a34", 72, 9],
-            [53, "#d9a05e", 60, 8],
-            [62, "#4a2c1a", 68, 9],
-          ].map(([x, c, h, w], i) => (
-            <g key={i}>
-              <rect
-                x={x as number}
-                y={84 - (h as number)}
-                width={w as number}
-                height={h as number}
-                rx="1"
-                fill={c as string}
-              />
-              <rect
-                x={x as number}
-                y={84 - (h as number) + 6}
-                width={w as number}
-                height="2"
-                fill="#00000022"
-              />
-            </g>
-          ))}
-          <g transform="rotate(14 82 84)">
-            <rect x="74" y="30" width="9" height="54" rx="1" fill="#b0538a" />
+        <svg viewBox="0 0 100 90" className="h-full w-full overflow-visible">
+          {/* contact shadow */}
+          <ellipse cx="50" cy="90.2" rx="50" ry="2.2" fill="#000" opacity="0.34" />
+          {/* antique brass left bookend */}
+          <path d="M2 52 H5.5 V83 H2 Z" fill="#b08a4a" stroke="#5e4318" strokeWidth="0.6" />
+          <rect x="2" y="52" width="3.5" height="3" fill="#dfc17a" opacity="0.7" />
+          {/* upright leather-bound library volumes */}
+          {(
+            [
+              [6, "#5e1f16", 62, 9.5, true],
+              [16, "#23402f", 70, 8.5, false],
+              [25, "#1f2e3d", 58, 10, true],
+              [35.5, "#6b4322", 67, 8.5, false],
+              [44.5, "#3d1e29", 72, 9.5, true],
+              [54.5, "#7f5b2c", 60, 8, false],
+              [63, "#2b251f", 68, 9, true],
+            ] as [number, string, number, number, boolean][]
+          ).map(([x, color, h, w, hasLabel], i) => {
+            const y = 83 - h;
+            return (
+              <g key={i}>
+                {/* subtle top parchment page block for 2.5D depth */}
+                <path
+                  d={`M${x + 0.8} ${y} L${x + 2.2} ${y - 2} H${x + w - 0.4} L${x + w - 0.8} ${y} Z`}
+                  fill="#d4c19a"
+                />
+                {/* leather spine */}
+                <rect x={x} y={y} width={w} height={h} rx="1" fill={color} stroke="#140b06" strokeWidth="0.6" />
+                {/* left highlight & right edge shade */}
+                <rect x={x + 0.6} y={y + 0.8} width="1.2" height={h - 1.6} fill="#fff" opacity="0.12" />
+                <rect x={x + w - 1.4} y={y + 0.8} width="1.2" height={h - 1.6} fill="#000" opacity="0.32" />
+                {/* raised gold-foil spine bands */}
+                <rect x={x + 0.6} y={y + 7} width={w - 1.2} height="1.1" fill="#c9a05a" opacity="0.8" />
+                <rect x={x + 0.6} y={y + 11} width={w - 1.2} height="0.7" fill="#c9a05a" opacity="0.6" />
+                <rect x={x + 0.6} y={y + h - 10} width={w - 1.2} height="1.1" fill="#c9a05a" opacity="0.8" />
+                <rect x={x + 0.6} y={y + h - 6.5} width={w - 1.2} height="0.7" fill="#c9a05a" opacity="0.6" />
+                {/* optional leather title cartouche */}
+                {hasLabel && (
+                  <rect
+                    x={x + 1.4}
+                    y={y + 17}
+                    width={w - 2.8}
+                    height="12"
+                    rx="0.4"
+                    fill="#160c07"
+                    opacity="0.55"
+                    stroke="#b08a4a"
+                    strokeWidth="0.4"
+                  />
+                )}
+              </g>
+            );
+          })}
+          {/* leaning antique volume */}
+          <g transform="rotate(14 82 83)">
+            <rect x="74" y="29" width="9.5" height="54" rx="1" fill="#2c4a3e" stroke="#12211b" strokeWidth="0.6" />
+            <rect x="74.6" y="30" width="1.2" height="52" fill="#fff" opacity="0.12" />
+            <rect x="74.6" y="36" width="8.3" height="1.1" fill="#c9a05a" opacity="0.85" />
+            <rect x="74.6" y="73" width="8.3" height="1.1" fill="#c9a05a" opacity="0.85" />
+            <polygon points="78.8,48 81,52 78.8,56 76.6,52" fill="none" stroke="#d4b26a" strokeWidth="0.6" />
           </g>
-          <rect x="86" y="48" width="10" height="36" rx="1" fill="#3f7a48" />
+          {/* antique brass right bookend */}
+          <path d="M93.5 55 H97 V83 H93.5 Z" fill="#9a7538" stroke="#5e4318" strokeWidth="0.6" />
+          {/* dark walnut shelf base */}
+          <rect x="0" y="83" width="100" height="6.5" rx="1.2" fill="#3a2214" stroke="#1a0d07" strokeWidth="0.7" />
+          <rect x="0.8" y="83.4" width="98.4" height="1.1" fill="#6e4a2c" opacity="0.65" />
+          <rect x="0.8" y="88" width="98.4" height="1.2" fill="#1e0e08" opacity="0.7" />
         </svg>
       );
     case "openbook":

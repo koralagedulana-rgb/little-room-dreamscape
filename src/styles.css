@@ -65,6 +65,22 @@
 }
 
 :root {
+  --botanical-green: oklch(0.4 0.09 150);
+  --botanical-light: oklch(0.51 0.105 145);
+  --botanical-dark: oklch(0.25 0.055 150);
+  --botanical-stem: oklch(0.32 0.055 105);
+  --botanical-vein: oklch(0.26 0.055 150);
+  --botanical-gloss: oklch(0.69 0.085 130);
+  --botanical-brass: oklch(0.7 0.11 80);
+  --botanical-brass-light: oklch(0.85 0.09 85);
+  --botanical-brass-shadow: oklch(0.39 0.075 70);
+  --botanical-ceramic: oklch(0.24 0.018 165);
+  --botanical-ceramic-highlight: oklch(0.38 0.035 165);
+  --botanical-soil: oklch(0.16 0.025 45);
+  --botanical-shadow: oklch(0 0 0);
+  --botanical-bud: oklch(0.39 0.09 25);
+  --botanical-flower: oklch(0.92 0.025 95);
+  --botanical-flower-shadow: oklch(0.68 0.04 100);
   --seat-wood: oklch(0.29 0.055 45);
   --seat-wood-top: oklch(0.34 0.065 45);
   --seat-wood-highlight: oklch(0.43 0.07 55);
@@ -238,6 +254,8 @@
 .room-steam { animation: steam 3s ease-in-out infinite; }
 @keyframes sway { 50% { transform: rotate(2deg) } }
 .room-sway { animation: sway 5s ease-in-out infinite; }
+.botanical-sway { animation: sway 7s ease-in-out infinite; transform-box: fill-box; transform-origin: top center; }
+@media (prefers-reduced-motion: reduce) { .botanical-sway { animation: none; } }
 @keyframes flicker { 0%,100% { opacity: 1; transform: scale(1) } 30% { opacity: .8; transform: scale(.94, 1.05) } 60% { opacity: .95; transform: scale(1.04, .97) } }
 .room-flicker { animation: flicker 1.6s ease-in-out infinite; transform-box: fill-box; }
 @keyframes spin { to { transform: rotate(360deg) } }

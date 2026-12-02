@@ -1,5 +1,6 @@
 import type { ItemType } from "@/lib/room";
 import { PlantArt } from "./PlantArt";
+import { MorePlantArt } from "./MorePlantArt";
 import { WindowSeatArt } from "./WindowSeatArt";
 import { GothicWindow } from "./GothicWindow";
 import { FairyLights } from "./FairyLights";
@@ -13,6 +14,11 @@ export function ItemArt({ type, photo, lightColor }: { type: ItemType; photo?: s
       return <GothicWindow />;
     case "windowseat":
       return <WindowSeatArt />;
+    case "ivygarland":
+    case "heartleaf":
+    case "rubberplant":
+    case "peacelily":
+      return <MorePlantArt type={type} />;
     case "corkboard":
       return (
         <svg viewBox="0 0 200 144" className="h-full w-full overflow-visible">

@@ -17,3 +17,4 @@
 - Render fairy-light variants through shared artwork with optional per-item color in the existing room save; undefined colors keep a warm default so old arrangements remain compatible.
 - Show music video on the monitor by pinning the single fixed-position player over the monitor screen each frame; never move the iframe in the DOM, since moving it reloads playback.
 - Keep window-seat artwork in a dedicated SVG component with instance-unique gradient IDs and semantic CSS colors; catalog additions must not insert or reorder default items, preserving saved arrangements.
+- Keep additional vine and plant artwork in MorePlantArt with shared botanical CSS tokens and reduced-motion-safe sway; use instance-unique gradients to avoid collisions between catalog previews and placed items.

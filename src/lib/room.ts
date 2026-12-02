@@ -35,7 +35,11 @@ export type ItemType =
   | "fern"
   | "snakeplant"
   | "ivy"
-  | "windowseat";
+  | "windowseat"
+  | "ivygarland"
+  | "heartleaf"
+  | "rubberplant"
+  | "peacelily";
 
 export interface RoomItem {
   id: string;
@@ -88,6 +92,10 @@ export const CATALOG: Record<
   fern: { label: "Fern", w: 10, ratio: 1.1, group: "Decor" },
   snakeplant: { label: "Snake plant", w: 6, ratio: 1.9, group: "Decor" },
   ivy: { label: "Wall ivy", w: 14, ratio: 1.3, group: "Wall" },
+  ivygarland: { label: "Ivy garland", w: 30, ratio: 0.3, group: "Wall" },
+  heartleaf: { label: "Heartleaf vines", w: 9, ratio: 1.8, group: "Wall" },
+  rubberplant: { label: "Rubber plant", w: 11, ratio: 1.7, group: "Decor" },
+  peacelily: { label: "Peace lily", w: 8, ratio: 1.4, group: "Decor" },
 };
 
 export const THEMES = [

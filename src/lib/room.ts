@@ -34,7 +34,8 @@ export type ItemType =
   | "pothos"
   | "fern"
   | "snakeplant"
-  | "ivy";
+  | "ivy"
+  | "windowseat";
 
 export interface RoomItem {
   id: string;
@@ -61,6 +62,7 @@ export const CATALOG: Record<
   shelf: { label: "Bookshelf", w: 16, ratio: 1.6, group: "Furniture" },
   desk: { label: "Desk", w: 30, ratio: 0.5, group: "Furniture" },
   rug: { label: "Rug", w: 36, ratio: 0.18, group: "Furniture" },
+  windowseat: { label: "Window seat", w: 20, ratio: 100 / 180, group: "Furniture" },
   monitor: { label: "Monitor", w: 13, ratio: 0.85, group: "Decor" },
   lamp: { label: "Desk lamp", w: 6, ratio: 1.5, group: "Decor" },
   mug: { label: "Coffee mug", w: 3.2, ratio: 1.1, group: "Decor" },

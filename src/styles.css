@@ -65,6 +65,23 @@
 }
 
 :root {
+  --seat-wood: oklch(0.29 0.055 45);
+  --seat-wood-top: oklch(0.34 0.065 45);
+  --seat-wood-highlight: oklch(0.43 0.07 55);
+  --seat-wood-shadow: oklch(0.22 0.04 45);
+  --seat-cubby: oklch(0.16 0.03 40);
+  --seat-shadow: oklch(0 0 0);
+  --seat-brass: oklch(0.73 0.1 80);
+  --seat-brass-shadow: oklch(0.39 0.075 70);
+  --seat-velvet: oklch(0.32 0.085 25);
+  --seat-velvet-highlight: oklch(0.42 0.105 25);
+  --seat-velvet-shadow: oklch(0.22 0.05 25);
+  --seat-forest: oklch(0.35 0.065 155);
+  --seat-forest-shadow: oklch(0.23 0.04 155);
+  --seat-forest-highlight: oklch(0.47 0.075 155);
+  --seat-gold-fabric: oklch(0.54 0.1 75);
+  --seat-linen: oklch(0.83 0.05 85);
+  --seat-linen-shadow: oklch(0.63 0.055 80);
   --fairy-warm: oklch(0.88 0.13 80);
   --fairy-white: oklch(0.97 0.025 95);
   --fairy-rose: oklch(0.79 0.14 5);

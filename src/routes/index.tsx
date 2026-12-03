@@ -125,7 +125,7 @@ function Builder() {
       id: crypto.randomUUID(),
       type,
       x: 50,
-      y: CATALOG[type].group === "Wall" ? 45 : 90,
+      y: type === "cathedralwindow" ? 68 : CATALOG[type].group === "Wall" ? 45 : 90,
       scale: 1,
       flip: false,
       z: maxZ() + 1,

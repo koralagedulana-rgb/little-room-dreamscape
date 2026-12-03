@@ -59,6 +59,7 @@ export const CATALOG: Record<
   { label: string; w: number; ratio: number; group: "Wall" | "Furniture" | "Decor" }
 > = {
   window: { label: "Window", w: 16, ratio: 1.1, group: "Wall" },
+  cathedralwindow: { label: "Cathedral window", w: 18, ratio: 1.9, group: "Wall" },
   lights: { label: "String lights", w: 46, ratio: 0.12, group: "Wall" },
   corkboard: { label: "Corkboard", w: 20, ratio: 0.72, group: "Wall" },
   calendar: { label: "Calendar", w: 7, ratio: 1.25, group: "Wall" },

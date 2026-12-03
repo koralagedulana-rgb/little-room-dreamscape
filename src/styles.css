@@ -114,6 +114,14 @@
   --window-edge: oklch(0.48 0.055 65);
   --window-brass: oklch(0.68 0.095 80);
   --window-glass: oklch(0.86 0.025 220);
+  --window-shadow: oklch(0 0 0);
+  --window-brass-light: oklch(0.85 0.085 85);
+  --window-brass-dark: oklch(0.4 0.065 70);
+  --window-storm: oklch(0.36 0.045 245);
+  --window-storm-deep: oklch(0.13 0.025 250);
+  --window-rain: oklch(0.8 0.035 230);
+  --window-lead: oklch(0.14 0.02 245);
+  --window-night-glow: oklch(0.72 0.055 230);
   --radius: 0.75rem;
   --background: oklch(0.965 0.015 80);
   --foreground: oklch(0.3 0.03 50);
@@ -261,6 +269,9 @@
 @keyframes spin { to { transform: rotate(360deg) } }
 .room-second { animation: spin 60s steps(60) infinite; }
 .room-twinkle { animation: bulb 4s ease-in-out infinite; }
+@keyframes cathedral-rain { from { transform: translate(0, -3px); } to { transform: translate(-1px, 5px); } }
+.cathedral-rain { animation: cathedral-rain 1.4s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .cathedral-rain { animation: none; } }
 .fairy-twinkle { animation: bulb 3.4s ease-in-out infinite; }
 .fairy-swatch-warm { background: var(--fairy-warm); }
 .fairy-swatch-white { background: var(--fairy-white); }

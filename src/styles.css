@@ -98,6 +98,17 @@
   --seat-gold-fabric: oklch(0.54 0.1 75);
   --seat-linen: oklch(0.83 0.05 85);
   --seat-linen-shadow: oklch(0.63 0.055 80);
+  --shelf-recess: oklch(0.15 0.03 40);
+  --shelf-recess-deep: oklch(0.1 0.02 35);
+  --shelf-oxblood: oklch(0.3 0.085 25);
+  --shelf-burgundy: oklch(0.36 0.095 28);
+  --shelf-emerald: oklch(0.29 0.055 155);
+  --shelf-plum: oklch(0.28 0.05 300);
+  --shelf-terracotta: oklch(0.45 0.095 42);
+  --shelf-terracotta-shadow: oklch(0.3 0.065 38);
+  --shelf-parchment: oklch(0.82 0.045 85);
+  --shelf-parchment-shadow: oklch(0.67 0.05 80);
+  --shelf-wax: oklch(0.42 0.14 22);
   --fairy-warm: oklch(0.88 0.13 80);
   --fairy-white: oklch(0.97 0.025 95);
   --fairy-rose: oklch(0.79 0.14 5);

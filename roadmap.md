@@ -1,4 +1,5 @@
 # Active tasks
+- [x] Upgrade bookshelf artwork with beadboard backing, dentil crown, fluted pilasters, brass armillary sphere, and trailing botanical vine while preserving its footprint.
 - [x] Add a separate tall cathedral window with carved walnut, brass tracery, and a stormy night view.
 - [x] Add ivy garland, hanging heartleaf vines, rubber plant, and peace lily options without changing saved arrangements.
 - [x] Add a cozy walnut window seat with velvet cushions and a draped throw to the furniture collection.

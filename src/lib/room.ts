@@ -2,6 +2,7 @@ import type { LightColor } from "./fairy-lights";
 
 export type ItemType =
   | "window"
+  | "cathedralwindow"
   | "lights"
   | "corkboard"
   | "calendar"

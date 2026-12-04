@@ -274,7 +274,9 @@
 @keyframes sway { 50% { transform: rotate(2deg) } }
 .room-sway { animation: sway 5s ease-in-out infinite; }
 .botanical-sway { animation: sway 7s ease-in-out infinite; transform-box: fill-box; transform-origin: top center; }
-@media (prefers-reduced-motion: reduce) { .botanical-sway { animation: none; } }
+@keyframes botanical-drift { 50% { transform: translateX(1px); } }
+.botanical-drift { animation: botanical-drift 7s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .botanical-sway, .botanical-drift { animation: none; } }
 @keyframes flicker { 0%,100% { opacity: 1; transform: scale(1) } 30% { opacity: .8; transform: scale(.94, 1.05) } 60% { opacity: .95; transform: scale(1.04, .97) } }
 .room-flicker { animation: flicker 1.6s ease-in-out infinite; transform-box: fill-box; }
 @keyframes spin { to { transform: rotate(360deg) } }

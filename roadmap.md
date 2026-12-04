@@ -1,4 +1,6 @@
 # Active tasks
+- [ ] Redesign the wall calendar in walnut, brass, parchment, and oxblood.
+- [ ] Open an interactive monthly calendar with persistent dated notes when the calendar is clicked.
 - [x] Fix clipping, curved-vine leaf attachment, and rooted sway in the four newly added plants.
 - [x] Upgrade bookshelf artwork with beadboard backing, dentil crown, fluted pilasters, brass armillary sphere, and trailing botanical vine while preserving its footprint.
 - [x] Add a separate tall cathedral window with carved walnut, brass tracery, and a stormy night view.

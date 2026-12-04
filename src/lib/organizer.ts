@@ -27,6 +27,12 @@ export interface Track {
   url: string;
   added: number;
 }
+export interface CalendarEvent {
+  id: string;
+  date: string;
+  text: string;
+  added: number;
+}
 export type PinColor = "yellow" | "pink" | "blue" | "green";
 export const PIN_COLORS: PinColor[] = ["yellow", "pink", "blue", "green"];
 
@@ -35,12 +41,13 @@ export interface OrganizerData {
   pins: Pin[];
   tasks: Task[];
   tracks: Track[];
+  events: CalendarEvent[];
 }
 const KEY = "cozy-organizer-v1";
 export const MAX_FILE_BYTES = 1_000_000;
 
 export function useOrganizer() {
-  const [data, setData] = useState<OrganizerData>({ files: [], pins: [], tasks: [], tracks: [] });
+  const [data, setData] = useState<OrganizerData>({ files: [], pins: [], tasks: [], tracks: [], events: [] });
   const [loaded, setLoaded] = useState(false);
   useEffect(() => {
     try {
@@ -51,6 +58,7 @@ export function useOrganizer() {
           pins: s.pins ?? [],
           tasks: s.tasks ?? [],
           tracks: s.tracks ?? [],
+          events: s.events ?? [],
         });
     } catch {
       // corrupt or missing storage — start fresh

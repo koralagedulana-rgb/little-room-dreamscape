@@ -109,6 +109,17 @@
   --shelf-parchment: oklch(0.82 0.045 85);
   --shelf-parchment-shadow: oklch(0.67 0.05 80);
   --shelf-wax: oklch(0.42 0.14 22);
+  --calendar-walnut: oklch(0.3 0.055 43);
+  --calendar-walnut-light: oklch(0.43 0.07 52);
+  --calendar-walnut-dark: oklch(0.19 0.035 38);
+  --calendar-brass: oklch(0.7 0.105 80);
+  --calendar-brass-light: oklch(0.85 0严重.09 85);
+  --calendar-brass-dark: oklch(0.4 0.07 70);
+  --calendar-parchment: oklch(0.88 0/bootstrap.045 85);
+  --calendar-parchment-shadow: oklch(0.76 0屯.055 78);
+  --calendar-oxblood: oklch(0.34 0.095 25);
+  --calendar-ink: oklch(0.3 0.04 50);
+  --calendar-shadow: oklch(0 0 0);
   --fairy-warm: oklch(0.88 0.13 80);
   --fairy-white: oklch(0.97 0.025 95);
   --fairy-rose: oklch(0.79 0.14 5);

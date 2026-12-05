@@ -3,6 +3,7 @@ import { PlantArt } from "./PlantArt";
 import { MorePlantArt } from "./MorePlantArt";
 import { WindowSeatArt } from "./WindowSeatArt";
 import { BookshelfArt } from "./BookshelfArt";
+import { RugArt } from "./RugArt";
 import { GothicWindow } from "./GothicWindow";
 import { CathedralWindow } from "./CathedralWindow";
 import { FairyLights } from "./FairyLights";
@@ -307,46 +308,7 @@ export function ItemArt({ type, photo, lightColor }: { type: ItemType; photo?: s
         </svg>
       );
     case "rug":
-      return (
-        <svg viewBox="0 0 200 36" className="h-full w-full overflow-visible">
-          {/* fringe tassels */}
-          {Array.from({ length: 9 }, (_, i) => (
-            <g key={i}>
-              <line x1={2 + i * 2.2} y1="34.5" x2={1.4 + i * 2.2} y2="36" stroke="#d9c9a3" strokeWidth="0.7" opacity="0.8" />
-              <line x1={198 - i * 2.2} y1="34.5" x2={198.6 - i * 2.2} y2="36" stroke="#d9c9a3" strokeWidth="0.7" opacity="0.8" />
-            </g>
-          ))}
-          {/* field */}
-          <path d="M20 0 H180 L200 36 H0Z" fill="var(--room-rug)" />
-          {/* outer border band */}
-          <path d="M24 2.5 H176 L194 33.5 H6Z" fill="none" stroke="var(--room-rug-line)" strokeWidth="3" />
-          {/* brass pinstripe */}
-          <path d="M27 4.5 H173 L189 31.5 H11Z" fill="none" stroke="#b08a4a" strokeWidth="0.7" opacity="0.85" />
-          {/* inner guard band */}
-          <path d="M31 7 H169 L183 29 H17Z" fill="none" stroke="var(--room-rug-line)" strokeWidth="1.2" strokeDasharray="3 2.4" opacity="0.9" />
-          {/* centre medallion */}
-          <path d="M100 8 L126 18 L100 28 L74 18Z" fill="none" stroke="#b08a4a" strokeWidth="1" opacity="0.9" />
-          <path d="M100 11.5 L117 18 L100 24.5 L83 18Z" fill="var(--room-rug-line)" opacity="0.55" />
-          <path d="M100 14.5 L109 18 L100 21.5 L91 18Z" fill="#b08a4a" opacity="0.8" />
-          <circle cx="100" cy="18" r="1.1" fill="#d9c9a3" />
-          {/* side medallions */}
-          {[52, 148].map((cx) => (
-            <g key={cx}>
-              <path d={`M${cx} 12 L${cx + 9} 18 L${cx} 24 L${cx - 9} 18Z`} fill="none" stroke="#b08a4a" strokeWidth="0.8" opacity="0.75" />
-              <circle cx={cx} cy="18" r="1.6" fill="#b08a4a" opacity="0.7" />
-            </g>
-          ))}
-          {/* corner motifs */}
-          {[
-            "M33 10 L40 13 L35 17",
-            "M167 10 L160 13 L165 17",
-            "M22 26 L30 24 L27 29",
-            "M178 26 L170 24 L173 29",
-          ].map((d, i) => (
-            <path key={i} d={d} fill="none" stroke="#b08a4a" strokeWidth="0.7" opacity="0.6" />
-          ))}
-        </svg>
-      );
+      return <RugArt />;
     case "monitor":
       return (
         <svg viewBox="0 0 100 85" className="h-full w-full overflow-visible">

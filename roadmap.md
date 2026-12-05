@@ -1,4 +1,5 @@
 # Active tasks
+- [x] Redesign the Persian rug with an oxblood Heriz medallion, indigo rosette borders, botanical vines, emerald spandrels, and woven fringe.
 - [x] Redesign the wall calendar in walnut, brass, parchment, and oxblood.
 - [x] Open an interactive monthly calendar with persistent dated notes when the calendar is clicked.
 - [x] Fix clipping, curved-vine leaf attachment, and rooted sway in the four newly added plants.

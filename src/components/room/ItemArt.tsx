@@ -6,6 +6,7 @@ import { BookshelfArt } from "./BookshelfArt";
 import { GothicWindow } from "./GothicWindow";
 import { CathedralWindow } from "./CathedralWindow";
 import { FairyLights } from "./FairyLights";
+import { CalendarArt } from "./CalendarArt";
 import { isFairyLight, type LightColor } from "@/lib/fairy-lights";
 
 // Illustrated artwork for each room item. Colors here are part of the illustration itself.
@@ -96,32 +97,7 @@ export function ItemArt({ type, photo, lightColor }: { type: ItemType; photo?: s
         </svg>
       );
     case "calendar":
-      return (
-        <svg viewBox="0 0 80 100" className="h-full w-full">
-          <rect x="2" y="8" width="76" height="90" rx="4" fill="#e8dcc0" stroke="#8a7458" />
-          <rect x="2" y="8" width="76" height="24" rx="4" fill="#6e1f24" />
-          {[14, 28, 42, 56, 70].map((x) => (
-            <rect key={x} x={x - 2} y="2" width="4" height="12" rx="2" fill="#555" />
-          ))}
-          <text
-            x="40"
-            y="26"
-            fontSize="11"
-            textAnchor="middle"
-            fill="#fff"
-            fontWeight="700"
-            letterSpacing="2"
-          >
-            {new Date().toLocaleString("en", { month: "short" }).toUpperCase()}
-          </text>
-          <text x="40" y="74" fontSize="38" textAnchor="middle" fill="#4a1a1c" fontWeight="800">
-            {new Date().getDate()}
-          </text>
-          <text x="40" y="90" fontSize="8" textAnchor="middle" fill="#888" letterSpacing="2">
-            {new Date().toLocaleString("en", { weekday: "long" }).toUpperCase()}
-          </text>
-        </svg>
-      );
+      return <CalendarArt />;
     case "clock": {
       const d = new Date();
       const h = Math.round(((d.getHours() % 12) + d.getMinutes() / 60) * 30);

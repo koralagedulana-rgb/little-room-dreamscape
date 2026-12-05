@@ -69,6 +69,7 @@ const PANEL_OF: Partial<Record<ItemType, Panel>> = {
   inbox: "inbox",
   speaker: "music",
   monitor: "monitor",
+  calendar: "calendar",
 };
 const GROUPS = ["Wall", "Furniture", "Decor"] as const;
 
@@ -456,7 +457,9 @@ function Builder() {
                       ? "tasks"
                       : selected.type === "speaker"
                         ? "music"
-                        : "notes"}
+                        : selected.type === "calendar"
+                          ? "calendar"
+                          : "notes"}
                 </button>
               )}
               <label className="mb-3 block text-sm text-muted-foreground">

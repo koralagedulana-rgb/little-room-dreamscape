@@ -10,7 +10,6 @@ type Props = {
 };
 
 export function CalendarPanel({ data, save }: Props) {
-  const [selectedTab, setSelectedTab] = useState("calendar");
   const [selected, setSelected] = useState(() => new Date());
   const [month, setMonth] = useState(() => new Date());
   const [text, setText] = useState("");
@@ -83,7 +82,7 @@ export function CalendarPanel({ data, save }: Props) {
               {selected.toLocaleDateString("en", { month: "long", day: "numeric" })}
             </h3>
             <p className="text-xs text-muted-foreground">
-              {selected.toLocaleDateString("en", { weekday: "long", year: "numeric" })}
+              {selected.toLocaleDateString("en", { weekday: "long" })} · {selected.getFullYear()}
             </p>
           </div>
         </div>

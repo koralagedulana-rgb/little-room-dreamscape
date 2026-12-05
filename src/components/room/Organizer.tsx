@@ -31,8 +31,9 @@ import { isList, usePlayer } from "@/components/room/player";
 import { SoundIndicator } from "@/components/room/SoundIndicator";
 import { Button } from "@/components/ui/button";
 import { formatPlaybackTime } from "@/lib/youtube-player";
+import { CalendarPanel } from "@/components/room/CalendarPanel";
 
-export type Panel = "shelf" | "corkboard" | "inbox" | "music" | "monitor";
+export type Panel = "shelf" | "corkboard" | "inbox" | "music" | "monitor" | "calendar";
 type Props = {
   panel: Panel;
   data: OrganizerData;
@@ -48,6 +49,7 @@ const TITLES: Record<Panel, [string, string]> = {
   ],
   inbox: ["Task inbox", "Drop tasks in the tray and tick them off."],
   monitor: ["Desktop", "Search the web and launch your favourite sites in your browser."],
+  calendar: ["Calendar", "Browse the months and keep notes or reminders on any date."],
   music: [
     "Vintage speaker",
     "Build a cozy playlist. Paste a YouTube or YouTube Music link to add a track.",
@@ -61,12 +63,15 @@ export function OrganizerPanel({ panel, data, save, onClose }: Props) {
       onClick={onClose}
     >
       <div
-        className="max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-3xl bg-card p-6 shadow-[var(--shadow-room)]"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="organizer-title"
+        className={`max-h-[85vh] w-full overflow-y-auto rounded-3xl bg-card p-6 shadow-[var(--shadow-room)] ${panel === "calendar" ? "max-w-3xl" : "max-w-lg"}`}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-4 flex items-start justify-between">
           <div>
-            <h2 className="font-display text-2xl">{TITLES[panel][0]}</h2>
+            <h2 id="organizer-title" className="font-display text-2xl">{TITLES[panel][0]}</h2>
             <p className="text-sm text-muted-foreground">{TITLES[panel][1]}</p>
           </div>
           <button
@@ -82,6 +87,7 @@ export function OrganizerPanel({ panel, data, save, onClose }: Props) {
         {panel === "inbox" && <Inbox data={data} save={save} />}
         {panel === "music" && <Music data={data} save={save} />}
         {panel === "monitor" && <Launcher />}
+        {panel === "calendar" && <CalendarPanel data={data} save={save} />}
       </div>
     </div>
   );

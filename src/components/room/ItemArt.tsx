@@ -9,6 +9,7 @@ import { CathedralWindow } from "./CathedralWindow";
 import { FairyLights } from "./FairyLights";
 import { CalendarArt } from "./CalendarArt";
 import { VintageSpeakerArt } from "./VintageSpeakerArt";
+import { SleepingCatArt } from "./SleepingCatArt";
 import { isFairyLight, type LightColor } from "@/lib/fairy-lights";
 
 // Illustrated artwork for each room item. Colors here are part of the illustration itself.
@@ -590,48 +591,7 @@ export function ItemArt({ type, photo, lightColor, playing }: { type: ItemType; 
         </svg>
       );
     case "cat":
-      return (
-        <svg viewBox="0 0 100 55" className="h-full w-full overflow-visible">
-          <ellipse cx="50" cy="50" rx="48" ry="5" fill="#00000022" />
-          <g className="room-breathe" style={{ transformOrigin: "50px 50px" }}>
-            <path
-              d="M88 44 Q100 30 86 24"
-              stroke="#e39b5a"
-              strokeWidth="7"
-              strokeLinecap="round"
-              fill="none"
-            />
-            <ellipse cx="52" cy="36" rx="38" ry="16" fill="#e39b5a" />
-            <path
-              d="M36 26 q8 -4 14 0 M54 24 q8 -4 14 0"
-              stroke="#c97b3c"
-              strokeWidth="3"
-              fill="none"
-              strokeLinecap="round"
-            />
-            <circle cx="20" cy="38" r="15" fill="#eda866" />
-            <path d="M8 30 L10 16 L20 26Z M24 25 L32 14 L34 30Z" fill="#eda866" />
-            <path
-              d="M12 39 q3 2 6 0 M23 39 q3 2 6 0"
-              stroke="#5a3a22"
-              strokeWidth="1.5"
-              fill="none"
-              strokeLinecap="round"
-            />
-            <ellipse cx="20" cy="45" rx="5" ry="2.5" fill="#f7d3b0" />
-          </g>
-          <text
-            x="10"
-            y="8"
-            fontSize="10"
-            fill="var(--room-ink)"
-            className="room-zzz"
-            fontFamily="Gaegu, cursive"
-          >
-            z z
-          </text>
-        </svg>
-      );
+      return <SleepingCatArt />;
     case "trash":
       return (
         <svg viewBox="0 0 60 72" className="h-full w-full">

@@ -1,4 +1,5 @@
 # Active tasks
+- [x] Redesign the sleeping cat as a tortoiseshell curled on an emerald velvet cushion with brass-toned fringe and gentle breathing.
 - [x] Redesign the vintage speaker as a 1930s walnut tube radio with woven grille, brass controls, amber dial, and playback-synced glow.
 - [x] Redesign the Persian rug with an oxblood Heriz medallion, indigo rosette borders, botanical vines, emerald spandrels, and woven fringe.
 - [x] Redesign the wall calendar in walnut, brass, parchment, and oxblood.

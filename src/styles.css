@@ -143,6 +143,26 @@
   --fairy-leaf-dark: oklch(0.34 0.075 145);
   --fairy-spectrum: linear-gradient(135deg, var(--fairy-rose), var(--fairy-warm), var(--fairy-green), var(--fairy-blue), var(--fairy-lavender));
   --sound-wave: oklch(0.78 0.12 80);
+  --speaker-walnut-light: oklch(0.43 0.075 43);
+  --speaker-walnut-highlight: oklch(0.53 0.085 48);
+  --speaker-walnut: oklch(0.32 0.065 40);
+  --speaker-walnut-dark: oklch(0.24 0.048 36);
+  --speaker-walnut-deep: oklch(0.14 0.028 32);
+  --speaker-grain: oklch(0.18 0.04 34);
+  --speaker-brass-light: oklch(0.86 0.095 84);
+  --speaker-brass: oklch(0.7 0.11 78);
+  --speaker-brass-dark: oklch(0.42 0.075 66);
+  --speaker-amber-light: oklch(0.91 0.15 83);
+  --speaker-amber: oklch(0.76 0.145 69);
+  --speaker-amber-dark: oklch(0.43 0.09 52);
+  --speaker-dial-ink: oklch(0.25 0.045 45);
+  --speaker-needle: oklch(0.39 0.12 27);
+  --speaker-glass: oklch(0.64 0.045 220);
+  --speaker-glass-glint: oklch(0.94 0.025 90);
+  --speaker-cloth: oklch(0.42 0.045 70);
+  --speaker-cloth-light: oklch(0.61 0.065 77);
+  --speaker-cloth-dark: oklch(0.25 0.035 55);
+  --speaker-shadow: oklch(0 0 0);
   --window-wood-dark: oklch(0.21 0.027 40);
   --window-wood: oklch(0.32 0.046 43);
   --window-edge: oklch(0.48 0.055 65);
@@ -319,6 +339,19 @@
 @media (prefers-reduced-motion: reduce) { .fairy-twinkle { animation: none; } }
 @keyframes pulse { 0% { opacity: 0.2; r: 9 } 50% { opacity: 0.6; r: 12 } 100% { opacity: 0.2; r: 9 } }
 .room-pulse { animation: pulse 2.4s ease-in-out infinite; }
+
+/* Valve-radio feedback follows confirmed playback, not menu visibility. */
+@keyframes speaker-warmth { 50% { opacity: 0.2; } }
+@keyframes speaker-driver { 50% { transform: scale(1.035); opacity: 0.72; } }
+@keyframes speaker-jewel { 50% { opacity: 0.62; } }
+.speaker-warmth, .speaker-dial, .speaker-jewel { transition: opacity 500ms ease; }
+.speaker-driver { transform-box: fill-box; transform-origin: center; }
+.speaker-warmth[data-playing="true"] { animation: speaker-warmth 2.8s ease-in-out infinite; }
+.speaker-driver[data-playing="true"] { animation: speaker-driver 1.1s ease-in-out infinite; }
+.speaker-jewel[data-playing="true"] { animation: speaker-jewel 1.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .speaker-warmth, .speaker-driver, .speaker-jewel { animation: none !important; }
+}
 
 .sound-indicator { display: inline-flex; align-items: center; justify-content: center; gap: 3px; width: 29px; height: 20px; flex-shrink: 0; }
 .sound-indicator > span { width: 3px; height: 16px; border-radius: 2px; background: var(--sound-wave); transform: scaleY(.2); transform-origin: center; transition: transform 200ms; }

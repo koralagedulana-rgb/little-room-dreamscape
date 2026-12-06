@@ -85,6 +85,7 @@ function Builder() {
   const [dropErr, setDropErr] = useState("");
   const [dropTarget, setDropTarget] = useState<string | null>(null);
   const org = useOrganizer();
+  const player = usePlayer();
   const roomRef = useRef<HTMLDivElement>(null);
   const drag = useRef<{
     id: string;
@@ -300,7 +301,7 @@ function Builder() {
                     <div className="room-glow pointer-events-none absolute left-1/2 top-[30%] h-[400%] w-[700%] -translate-x-1/2 -translate-y-1/2" />
                   )}
                   {it.type === "monitor" && <MonitorGlow />}
-                  <ItemArt type={it.type} photo={it.photo} lightColor={it.lightColor} />
+                  <ItemArt type={it.type} photo={it.photo} lightColor={it.lightColor} playing={it.type === "speaker" && player.playing} />
                   {it.type === "monitor" && (
                     <div
                       data-monitor-screen
